@@ -9,7 +9,7 @@ WorldInfo {
 }
 Viewpoint {
   orientation 0 0 1 2.51
-  position 0.6646155042583172 -0.4813681216203922 0.08
+  position 0.28 -0.20 0.08
 }
 TexturedBackground {
 }
@@ -19,8 +19,8 @@ RectangleArena {
   floorSize 4 4
 }
 Robot {
-  translation 0.1658827394290642 3.750285475656152e-06 -3.3903360000052396e-05
-  rotation 0.0005957442811919932 7.777503835157563e-08 -0.999999822544357 6.989111659544051e-06
+  supervisor TRUE
+  translation 0 0 0.0002
   children [
     CadShape {
       url [
@@ -31,19 +31,19 @@ Robot {
       name "imu"
     }
     Gyro {
+      name "gyro"
     }
     DistanceSensor {
       translation 0.022 0 0.078
       name "us020"
       lookupTable [
         0 0 0
-        2 2 0
+        2.0 2.0 0
       ]
       type "sonar"
     }
     HingeJoint {
       jointParameters HingeJointParameters {
-        position 7.87647952724654
         axis 0 1 0
         anchor 0 0.0415 0.021
       }
@@ -51,6 +51,8 @@ Robot {
         RotationalMotor {
           name "left_motor"
           maxVelocity 45
+          acceleration -1
+          maxTorque 10
         }
         PositionSensor {
           name "left_sensor"
@@ -58,7 +60,6 @@ Robot {
       ]
       endPoint Solid {
         translation 0 0.0415 0.021
-        rotation 0 -1 0 4.689891087112633
         children [
           Pose {
             translation 0 -0.0415 -0.021
@@ -85,13 +86,10 @@ Robot {
           density -1
           mass 0.03
         }
-        linearVelocity -1.3900141943422713e-12 6.826452054670154e-17 5.614692782884857e-17
-        angularVelocity -2.3957931957760506e-15 -6.619696038237581e-11 -5.157580486401593e-18
       }
     }
     HingeJoint {
       jointParameters HingeJointParameters {
-        position 7.876479502797407
         axis 0 1 0
         anchor 0 -0.0415 0.021
       }
@@ -99,6 +97,8 @@ Robot {
         RotationalMotor {
           name "right_motor"
           maxVelocity 45
+          acceleration -1
+          maxTorque 10
         }
         PositionSensor {
           name "right_sensor"
@@ -106,7 +106,6 @@ Robot {
       ]
       endPoint Solid {
         translation 0 -0.0415 0.021
-        rotation 0 -1 0 4.689891111561765
         children [
           Pose {
             translation 0 0.0415 -0.021
@@ -133,8 +132,6 @@ Robot {
           density -1
           mass 0.03
         }
-        linearVelocity -1.3900146967054048e-12 -2.7440731926887017e-17 1.2534609426907096e-17
-        angularVelocity -1.8549968757045385e-15 -6.619696036205143e-11 -5.17317861147888e-18
       }
     }
   ]
@@ -155,6 +152,4 @@ Robot {
     ]
   }
   controller "my_controller"
-  linearVelocity -1.391920595147264e-12 -1.3524481592184156e-17 -1.395708945243054e-16
-  angularVelocity 1.8445932711859246e-15 -2.4579260064389025e-14 -4.955567075434982e-18
 }
